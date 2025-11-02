@@ -1,0 +1,88 @@
+@theme {
+  /* Light mode (default) variables */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+  --color-primary-950: #172554;
+
+  /* Define base light/dark background/text colors IF needed, */
+  /* though Tailwind's defaults might handle this */
+  --color-background-light: theme(colors.gray.100);
+  --color-text-light: theme(colors.gray.900);
+  --color-background-dark: theme(colors.gray.900);
+  --color-text-dark: theme(colors.gray.100);
+}
+
+/* Import Tailwind *after* defining custom theme variables */
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer utilities {
+  @keyframes fadeIn {
+    0% { opacity: '0' };
+    100% { opacity: '1' };
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.2s ease-out;
+  }
+}
+
+body {
+   background-color: var(--color-background-light);
+   color: var(--color-text-light);
+}
+
+.dark body {
+    background-color: var(--color-background-dark);
+    color: var(--color-text-dark);
+}
+
+.prose {
+    color: inherit;
+}
+
+.prose h1, .prose h2, .prose h3, .prose h4, .prose strong {
+    color: inherit;
+}
+
+@layer base {
+  /* Apply to all scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  /* The "track" (the background) */
+  ::-webkit-scrollbar-track {
+    /* --- FIX: Added quotes --- */
+    background-color: theme('colors.gray.200');
+    border-radius: 10px;
+    .dark & {
+      /* --- FIX: Added quotes --- */
+      background-color: theme('colors.gray.700');
+    }
+  }
+  /* The "thumb" (the draggable part) */
+  ::-webkit-scrollbar-thumb {
+    /* --- FIX: Added quotes --- */
+    background-color: theme('colors.gray.400');
+    border-radius: 10px;
+    .dark & {
+      /* --- FIX: Added quotes --- */
+      background-color: theme('colors.gray.500');
+    }
+  }
+  /* On hover, make the thumb more prominent */
+  ::-webkit-scrollbar-thumb:hover {
+    /* --- FIX: Added quotes --- */
+    background-color: theme('colors.primary.500');
+  }
+}

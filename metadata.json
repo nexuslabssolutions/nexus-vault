@@ -1,0 +1,5 @@
+
+{
+  "name": "Nexus Vault",
+  "description": "A self-hosted Prompt Vault with prompt generation capabilities. It enables users to create, store, and manage reusable prompt templates for various LLMs, starting with the Gemini API."
+}

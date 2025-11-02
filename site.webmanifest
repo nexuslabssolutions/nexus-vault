@@ -1,0 +1,21 @@
+{
+    "name": "Nexus Vault",
+    "short_name": "Nexus Vault",
+    "description": "A self-hosted vault for creating and managing AI prompt templates.",
+    "start_url": "/",
+    "icons": [
+        {
+            "src": "/assets/icons/android-chrome-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/assets/icons/android-chrome-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ],
+    "theme_color": "#1F2937",
+    "background_color": "#111827",
+    "display": "standalone"
+}
