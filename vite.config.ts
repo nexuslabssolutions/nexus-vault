@@ -23,6 +23,6 @@ export default defineConfig(({ mode }) => {
           '@': path.resolve(__dirname, '.'),
         }
       },
-      base: './' // IMPORTANT: Fixes static asset loading in non-root environments
+      base: './'
     };
 });
