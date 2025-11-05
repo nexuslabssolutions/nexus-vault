@@ -1,4 +1,4 @@
-import { useState, useEffect, Dispatch, SetStateAction, useCallback } from 'react'; // Added useCallback
+import { useState, useEffect, Dispatch, SetStateAction, useCallback } from 'react';
 
 /**
  * Custom React hook that syncs state with browser localStorage.
@@ -40,7 +40,7 @@ export function useLocalStorage<T>(key: string, initialValue: T): [T, Dispatch<S
     }
 
     try {
-      // Allow value to be a function (like useState's setter)
+      // Allow value to be a function
       const newValue = value instanceof Function ? value(storedValue) : value;
       // Save state
       setStoredValue(newValue);

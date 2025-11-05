@@ -1,8 +1,8 @@
 import React, { useContext, useState, useRef } from 'react';
-import { AppContext } from '../App'; // Adjust path if moved to src/
-import { Theme } from '../types'; // Adjust path if moved to src/
-import { SunIcon, MoonIcon, SettingsIcon as SystemThemeIcon, UploadIcon, DownloadIcon } from './icons'; // Renamed import, Adjust path
-import { Button } from './Button'; // Adjust path
+import { AppContext } from '../App';
+import { Theme } from '../types';
+import { SunIcon, MoonIcon, SettingsIcon as SystemThemeIcon, UploadIcon, DownloadIcon } from './icons';
+import { Button } from './Button';
 
 /**
  * Main view for application settings (Theme, Import/Export, API Info).
@@ -18,7 +18,7 @@ export const SettingsView: React.FC = () => {
     const themeOptions = [
         { value: Theme.LIGHT, label: 'Light', icon: <SunIcon className="w-5 h-5" /> },
         { value: Theme.DARK, label: 'Dark', icon: <MoonIcon className="w-5 h-5" /> },
-        { value: Theme.SYSTEM, label: 'System', icon: <SystemThemeIcon className="w-5 h-5" /> }, // Use renamed icon
+        { value: Theme.SYSTEM, label: 'System', icon: <SystemThemeIcon className="w-5 h-5" /> },
     ];
 
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -37,7 +37,7 @@ export const SettingsView: React.FC = () => {
                 addToast("Invalid file type. Please select a JSON file.", "error");
                 setSelectedFile(null);
                 // Clear the input value if invalid
-                event.target.value = ""; // More direct way to clear
+                event.target.value = "";
             }
         } else {
             setSelectedFile(null);
@@ -57,7 +57,7 @@ export const SettingsView: React.FC = () => {
 
         try {
             const response = await fetch('/api/import', { method: 'POST', body: formData });
-            const result = await response.json(); // Always parse JSON
+            const result = await response.json();
 
             if (!response.ok) {
                 // Throw error with detail from backend response
@@ -101,8 +101,8 @@ export const SettingsView: React.FC = () => {
                             // Apply dynamic classes based on selection
                             className={`flex flex-col items-center justify-center p-4 border rounded-lg transition-colors duration-200 ${
                                 theme === option.value
-                                    ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/30 ring-2 ring-primary-500 text-primary-700 dark:text-primary-200' // Added text color for active
-                                    : 'border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300' // Added base text color
+                                    ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/30 ring-2 ring-primary-500 text-primary-700 dark:text-primary-200'
+                                    : 'border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300'
                             }`}
                         >
                             {option.icon}
@@ -118,7 +118,7 @@ export const SettingsView: React.FC = () => {
                 <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
                     Export your vault for backup or import data from a previous export.
                 </p>
-                {/* Export Button (as a styled link for direct download) */}
+                {/* Export Button */}
                 <div className="mt-4">
                     <a
                         href="/api/export"
@@ -142,7 +142,7 @@ export const SettingsView: React.FC = () => {
                             type="file"
                             accept=".json,application/json"
                             onChange={handleFileChange}
-                            aria-label="Select JSON file to import" // Added aria-label
+
                             className="block w-full text-sm text-gray-500 dark:text-gray-400 border border-gray-300 dark:border-gray-600 rounded-md cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary-500 focus:border-primary-500
                                 file:mr-4 file:py-2 file:px-4 file:rounded-l-md file:border-0 file:cursor-pointer
                                 file:text-sm file:font-semibold file:bg-primary-50 file:text-primary-700
@@ -151,7 +151,7 @@ export const SettingsView: React.FC = () => {
                         <Button
                             onClick={handleImport}
                             disabled={!selectedFile || isImporting}
-                            className="flex-shrink-0 w-full sm:w-auto" // Adjusted width for mobile
+                            className="flex-shrink-0 w-full sm:w-auto"
                         >
                             <UploadIcon className="w-5 h-5 mr-2" />
                             {isImporting ? 'Importing...' : 'Import'}

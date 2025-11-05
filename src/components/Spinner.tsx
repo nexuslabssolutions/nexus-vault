@@ -25,11 +25,11 @@ export const Spinner: React.FC<SpinnerProps> = ({ size = 'md', className = '' })
         // Apply animation, shape, and border styles
         <div
           className={`animate-spin rounded-full border-solid ${sizeClasses[size]} ${className} border-primary-500 border-t-transparent`}
-          role="status" // Accessibility role
+          role="status"
         >
            <span className="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]">
              Loading...
-           </span> {/* Screen reader text */}
+           </span>
         </div>
     );
 };

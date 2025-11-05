@@ -35,7 +35,6 @@ class Prompt(Base):
     title = Column(String, nullable=False)
     description = Column(Text, nullable=True)
     content = Column(Text, nullable=False)
-    # Use Python-side default for better compatibility and control
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False) 
     
     # Relationship to Tag (many-to-many)

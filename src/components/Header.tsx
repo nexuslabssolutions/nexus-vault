@@ -1,5 +1,5 @@
 import React from 'react';
-import { MenuIcon } from './icons'; // Adjust path if moved to src/
+import { MenuIcon } from './icons';
 
 /**
  * Props for the Header component.

@@ -10,7 +10,6 @@ import { Page, Theme, PromptTemplate, ToastMessage, GeminiModel, Tag } from './t
 import { NAVIGATION_LINKS } from './constants';
 import * as api from './services/apiService';
 import { UseTemplateModal } from './components/UseTemplateModal';
-// --- 1. Import new components ---
 import { Modal } from './components/Modal';
 import { Button } from './components/Button';
 import { CloseIcon } from './components/icons';
@@ -19,7 +18,6 @@ import { CloseIcon } from './components/icons';
  * Defines the shape of the application's global context.
  */
 interface AppContextType {
-  // ... (existing context type)
   theme: Theme;
   setTheme: (theme: Theme) => void;
   templates: PromptTemplate[];
@@ -30,8 +28,6 @@ interface AppContextType {
   selectedModel: GeminiModel;
   setSelectedModel: (model: GeminiModel) => void;
   fetchPrompts: () => Promise<void>;
-
-  // --- 2. Add functions to context for VaultView ---
   openModalForNew: () => void;
   openModalForEdit: (template: PromptTemplate) => void;
 }
@@ -57,7 +53,6 @@ const App: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [templateToUse, setTemplateToUse] = useState<PromptTemplate | null>(null);
 
-  // --- 3. LIFTED STATE (from VaultView) ---
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [editingTemplate, setEditingTemplate] = useState<PromptTemplate | null>(null);
   const [templateTitle, setTemplateTitle] = useState('');
@@ -67,27 +62,23 @@ const App: React.FC = () => {
   const [tagInput, setTagInput] = useState('');
 
   // --- Effects ---
-
   /** Apply theme (light/dark) class to the HTML element. */
   useEffect(() => {
-    // ... (existing theme effect)
     const root = window.document.documentElement;
     const isDark =
       theme === Theme.DARK ||
       (theme === Theme.SYSTEM && window.matchMedia('(prefers-color-scheme: dark)').matches);
       root.classList.toggle('dark', isDark);
-    }, [theme]);
+  }, [theme]);
 
-    /** Function to display toast notifications. */
-    const addToast = useCallback((message: string, type: 'success' | 'error' = 'success') => {
-      // ... (existing addToast function)
-      const newToast: ToastMessage = { id: Date.now(), message, type };
-      setToasts(prevToasts => [...prevToasts, newToast].slice(-5));
-    }, []);
+  /** Function to display toast notifications. */
+  const addToast = useCallback((message: string, type: 'success' | 'error' = 'success') => {
+    const newToast: ToastMessage = { id: Date.now(), message, type };
+    setToasts(prevToasts => [...prevToasts, newToast].slice(-5));
+  }, []);
 
   /** Fetches prompt templates from the backend API. */
   const fetchPrompts = useCallback(async () => {
-    // ... (existing fetchPrompts function)
     try {
       setIsLoading(true);
       const fetchedPrompts = await api.getPrompts();
@@ -105,7 +96,7 @@ const App: React.FC = () => {
     fetchPrompts();
   }, [fetchPrompts]);
 
-  // --- Global Keyboard Shortcuts ---
+  /** Global Keyboard Shortcuts */
   useEffect(() => {
     const handleGlobalKeyDown = (event: KeyboardEvent) => {
       // Check for Ctrl+Alt+N or Cmd+Alt+N
@@ -127,7 +118,6 @@ const App: React.FC = () => {
 
 
   // --- CRUD Operations ---
-
   /** Creates a new prompt template via the API and updates local state. */
   const addTemplate = async (templateData: Omit<PromptTemplate, 'id' | 'created_at' | 'tags'> & { tags: string[] }) => {
     // ... (existing addTemplate function)
@@ -143,7 +133,6 @@ const App: React.FC = () => {
 
   /** Updates an existing prompt template via the API and updates local state. */
   const updateTemplate = async (updatedTemplate: Omit<PromptTemplate, 'tags'> & { tags: string[] }) => {
-     // ... (existing updateTemplate function)
      try {
        const { id, tags, created_at, ...restData } = updatedTemplate;
        const dataToSend = { ...restData, tags: tags };
@@ -158,7 +147,6 @@ const App: React.FC = () => {
 
   /** Deletes a prompt template via the API and updates local state. */
   const deleteTemplate = async (id: number) => {
-    // ... (existing deleteTemplate function)
     try {
       await api.deletePrompt(id);
       setTemplates(templates.filter(t => t.id !== id));
@@ -168,8 +156,7 @@ const App: React.FC = () => {
     }
   };
 
-  // --- 5. LIFTED MODAL FUNCTIONS (from VaultView) ---
-
+  // --- Modal Functions ---
   /** Opens the modal in 'Create New' mode, clearing form fields. */
   const openModalForNew = () => {
     setEditingTemplate(null);
@@ -226,33 +213,27 @@ const App: React.FC = () => {
 
   /** Creates new tags from the tagInput state, splitting by comma. */
   const addTag = () => {
-    const newTags = tagInput
-      .split(',') // 1. Split the input by commas
-      .map(tag => tag.trim().toLowerCase()) // 2. Trim whitespace and lowercase each one
-      .filter(tag => tag.length > 0) // 3. Remove any empty strings
-      .filter(tag => !currentTags.includes(tag)); // 4. Filter out any tags we already have
-
-    // Use a Set to filter out duplicates from the new batch (e.g., "tag1, tag1")
+    const newTags = tagInput.split(',').map(tag => tag.trim().toLowerCase()).filter(tag => tag.length > 0).filter(tag => !currentTags.includes(tag));
     const uniqueNewTags = [...new Set(newTags)];
 
     if (uniqueNewTags.length > 0) {
       setCurrentTags([...currentTags, ...uniqueNewTags]);
     }
-    setTagInput(''); // Clear the input
+    setTagInput('');
   };
 
   /** Handles keydown events in the tag input field. */
   const handleTagInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       e.preventDefault();
-      addTag(); // <-- Use the new function
+      addTag();
     } else if (e.key === 'Backspace' && tagInput === '') {
       e.preventDefault();
       setCurrentTags(currentTags.slice(0, -1));
     }
   };
 
-  /** Handles the blur event on the tag input (for mobile). */
+  /** Handles the blur event on the tag input. */
   const handleTagInputBlur = () => {
     if (tagInput.trim()) {
       addTag();
@@ -273,7 +254,6 @@ const App: React.FC = () => {
   };
 
   // --- UI Handlers ---
-
   /** Removes a toast notification by its ID. */
   const dismissToast = (id: number) => {
     setToasts(prevToasts => prevToasts.filter(toast => toast.id !== id));
@@ -315,7 +295,7 @@ const App: React.FC = () => {
       addToast,
       selectedModel, setSelectedModel,
       fetchPrompts,
-      openModalForNew, // Pass new functions to context
+      openModalForNew,
       openModalForEdit
     }}>
       <div className="flex h-dvh bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
@@ -333,7 +313,7 @@ const App: React.FC = () => {
         </div>
         <ToastContainer toasts={toasts} onDismiss={dismissToast} />
 
-        {/* UseTemplateModal (Existing) */}
+        {/* Use Template Modal */}
         {templateToUse && (
           <UseTemplateModal
             template={templateToUse}
@@ -341,7 +321,7 @@ const App: React.FC = () => {
           />
         )}
 
-        {/* --- 6. RENDER THE LIFTED MODAL --- */}
+        {/* Edit/Create Template Modal */}
         <Modal
           isOpen={isEditModalOpen}
           onClose={closeModal}
@@ -392,7 +372,7 @@ const App: React.FC = () => {
                   type="text" id="edit-tags" value={tagInput}
                   onChange={(e) => setTagInput(e.target.value)}
                   onKeyDown={handleTagInputKeyDown}
-                  onBlur={handleTagInputBlur} // <-- ADD THIS LINE
+                  onBlur={handleTagInputBlur}
                   className="flex-grow p-0 bg-transparent border-none focus:outline-none focus:ring-0 text-sm"
                   placeholder={currentTags.length > 0 ? '' : "Add tags (press Enter or Comma)..."}
                 />

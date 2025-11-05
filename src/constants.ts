@@ -1,4 +1,4 @@
-import { Page, GeminiModel } from './types'; // Adjust path if moved to src/
+import { Page, GeminiModel } from './types';
 
 /**
  * Defines the navigation structure and links used in the Sidebar.

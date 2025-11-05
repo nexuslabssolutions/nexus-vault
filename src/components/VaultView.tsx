@@ -16,7 +16,6 @@ interface VaultViewProps {
 
 /**
  * Main view for displaying, filtering, and deleting prompt templates.
- * Create/Edit logic is now handled in App.tsx.
  */
 export const VaultView: React.FC<VaultViewProps> = ({ onUseTemplate }) => {
   // --- Context and State ---
@@ -105,7 +104,7 @@ export const VaultView: React.FC<VaultViewProps> = ({ onUseTemplate }) => {
               <PromptCard
                 key={template.id}
                 template={template}
-                onUse={onUseTemplate} // <-- This line is now fixed
+                onUse={onUseTemplate}
                 onEdit={openModalForEdit}
                 onDelete={setTemplateToDelete}
               />
@@ -133,7 +132,7 @@ export const VaultView: React.FC<VaultViewProps> = ({ onUseTemplate }) => {
         </div>
       )}
 
-      {/* --- Delete Confirmation Modal (Still local to this view) --- */}
+      {/* --- Delete Confirmation Modal --- */}
       <Modal
         isOpen={!!templateToDelete}
         onClose={() => setTemplateToDelete(null)}

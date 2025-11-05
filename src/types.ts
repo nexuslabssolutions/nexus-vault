@@ -1,5 +1,3 @@
-// src/types.ts
-
 /**
  * Represents a tag associated with a prompt template.
  */
@@ -14,10 +12,10 @@ export interface Tag {
 export interface PromptTemplate {
   id: number;
   title: string;
-  description: string; // Optional description
-  content: string; // The actual prompt template text
-  created_at: string; // ISO 8601 date string from backend
-  tags: Tag[]; // Associated tags
+  description: string;
+  content: string;
+  created_at: string;
+  tags: Tag[];
 }
 
 /**
@@ -44,19 +42,17 @@ export enum Page {
 export enum Theme {
   LIGHT = 'light',
   DARK = 'dark',
-  SYSTEM = 'system', // Follow OS preference
+  SYSTEM = 'system',
 }
 
 /**
  * Represents the structure of a toast notification message.
  */
 export interface ToastMessage {
-  id: number; // Unique ID (e.g., timestamp) for React key prop
+  id: number;
   message: string;
   type: 'success' | 'error';
 }
-
-// --- NEW TYPE ADDED ---
 
 /**
  * Represents a single generated prompt from the "Clean Prompt Mode" (VS).

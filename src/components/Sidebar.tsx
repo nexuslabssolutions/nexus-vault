@@ -1,7 +1,7 @@
 import React from 'react';
-import { Page } from '../types'; // Adjust path
-import { NAVIGATION_LINKS } from '../constants'; // Adjust path
-import { VaultIcon, GeneratorIcon, SettingsIcon, CloseIcon } from './icons'; // Adjust path
+import { Page } from '../types';
+import { NAVIGATION_LINKS } from '../constants';
+import { VaultIcon, GeneratorIcon, SettingsIcon, CloseIcon } from './icons';
 
 /**
  * Props for the Sidebar component.
@@ -39,7 +39,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentPage, onNavigate, isOpe
     const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, page: Page) => {
         e.preventDefault(); // Prevent default anchor tag behavior
         onNavigate(page);   // Call the navigation handler from App.tsx
-        // onClose(); // Closing is now handled in App.tsx's handleNavigate
     };
 
     return (
@@ -81,13 +80,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentPage, onNavigate, isOpe
                         return (
                         <a
                             key={link.name}
-                            href="#" // Use "#" for non-navigating links
+                            href="#"
                             onClick={(e) => handleLinkClick(e, link.page)}
                             className={`${baseLinkClasses} ${isActive ? activeLinkClasses : inactiveLinkClasses}`}
-                            aria-current={isActive ? 'page' : undefined} // Accessibility for current page
+                            aria-current={isActive ? 'page' : undefined}
                         >
-                            <Icon className="w-5 h-5 mr-3 flex-shrink-0"/> {/* Added flex-shrink-0 */}
-                            <span className="truncate">{link.name}</span> {/* Added truncate */}
+                            <Icon className="w-5 h-5 mr-3 flex-shrink-0"/>
+                            <span className="truncate">{link.name}</span>
                         </a>
                         );
                     })}

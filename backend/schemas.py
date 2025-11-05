@@ -50,7 +50,7 @@ class GenerateRequest(BaseModel):
     """Schema for the request to the /generate endpoint."""
     prompt: str
     model: str
-    is_playground_mode: bool = False # <-- ADD THIS LINE
+    is_playground_mode: bool = False
 
 class GenerateResponse(BaseModel):
     """Schema for the response from the /generate endpoint."""

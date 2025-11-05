@@ -12,8 +12,6 @@ export const getPrompts = async (): Promise<PromptTemplate[]> => {
   return response.json();
 };
 
-// We omit 'tags' (which is Tag[]) and add 'tags' (which is string[])
-// This matches the backend's PromptCreate schema.
 export const createPrompt = async (promptData: Omit<PromptTemplate, 'id' | 'created_at' | 'tags'> & { tags: string[] }): Promise<PromptTemplate> => {
     const response = await fetch(`${API_BASE_URL}/prompts`, {
         method: 'POST',
@@ -80,7 +78,6 @@ export const generateContent = async (prompt: string, model: GeminiModel, isPlay
     headers: {
       'Content-Type': 'application/json',
     },
-    // Add is_playground_mode to the request body
     body: JSON.stringify({
       prompt,
       model,

@@ -1,8 +1,8 @@
 import React, { useState, useMemo } from 'react';
-import { PromptTemplate } from '../types'; // Adjust path
-import { Modal } from './Modal'; // Adjust path
-import { Button } from './Button'; // Adjust path
-import { CopyIcon, CheckIcon } from './icons'; // Adjust path, added CheckIcon
+import { PromptTemplate } from '../types';
+import { Modal } from './Modal';
+import { Button } from './Button';
+import { CopyIcon, CheckIcon } from './icons';
 
 /**
  * Props for the UseTemplateModal component.
@@ -200,7 +200,7 @@ export const UseTemplateModal: React.FC<UseTemplateModalProps> = ({ template, on
           >
             {finalPrompt ? (
               // Use 'pre' for preserving whitespace and line breaks
-              <pre className="whitespace-pre-wrap break-words font-sans"> {/* Reset font */}
+              <pre className="whitespace-pre-wrap break-words font-sans">
                 {finalPrompt}
               </pre>
             ) : (

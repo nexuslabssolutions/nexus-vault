@@ -23,8 +23,8 @@ app = FastAPI(title="Nexus Vault API", version="1.0.0") # Add title/version
 origins = [
     # Allow local development origins
     "http://localhost",
-    "http://localhost:8080", # Common dev port
-    "http://localhost:5173", # Default Vite dev port
+    "http://localhost:8080",
+    "http://localhost:5173",
     # Add your actual frontend URL if deployed
 ]
 app.add_middleware(
@@ -69,7 +69,7 @@ async def generate_content(request: schemas.GenerateRequest):
             response = model.generate_content(final_request)
             return {"text": response.text}
 
-        # --- Clean Prompt Mode (VS Logic) ---
+        # --- Clean Prompt Mode ---
         else:
             # VS meta-prompt.
             system_instruction = (
@@ -82,24 +82,21 @@ async def generate_content(request: schemas.GenerateRequest):
             )
             final_request = f"{system_instruction}\n\nUSER REQUEST:\n{request.prompt}"
             
-            # 5. Force the model to output JSON
+            # Force the model to output JSON
             generation_config = genai.types.GenerationConfig(
                 response_mime_type="application/json"
             )
             
             response = model.generate_content(final_request, generation_config=generation_config)
             
-            # 6. Parse the AI's JSON string and transform it for our frontend
+            # Parse the AI's JSON string and transform it for our frontend
             try:
-                # The AI gives us a JSON string
                 ai_json_string = response.text
                 ai_data = json.loads(ai_json_string)
                 
-                # The AI returns {"responses": [...]}, but our frontend wants {"prompts": [...]}
-                # We do the mapping here in the backend.
                 generated_prompts = ai_data.get("responses", [])
                 
-                # 7. Return the new JSON shape
+                # Return the new JSON shape
                 return {"prompts": generated_prompts}
                 
             except (json.JSONDecodeError, AttributeError) as e:

@@ -1,5 +1,3 @@
-// src/components/GeneratorView.tsx
-
 import React, { useState, useContext, useEffect } from 'react';
 import { AppContext } from '../App';
 import { MODELS } from '../constants';
@@ -32,13 +30,11 @@ export const GeneratorView: React.FC<GeneratorViewProps> = ({ initialPrompt, onP
 
   const [prompt, setPrompt] = useState<string>('');
   
-  // Update state to handle two different response types
   const [playgroundText, setPlaygroundText] = useState<string>('');
   const [cleanPrompts, setCleanPrompts] = useState<GeneratedPrompt[]>([]);
 
   const [isLoading, setIsLoading] = useState<boolean>(false);
   
-  // Update copy state to track *which* card is copied
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
   const [isPlaygroundMode, setIsPlaygroundMode] = useState<boolean>(false);
@@ -74,13 +70,10 @@ export const GeneratorView: React.FC<GeneratorViewProps> = ({ initialPrompt, onP
       
       // Check the response type and set the correct state
       if ('prompts' in result) {
-        // This is a CleanPromptResponse
         setCleanPrompts(result.prompts);
       } else {
-        // This is a PlaygroundResponse
         setPlaygroundText(result.text);
       }
-
       addToast('Content generated successfully!', 'success');
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'An unknown error occurred.';
@@ -127,13 +120,13 @@ export const GeneratorView: React.FC<GeneratorViewProps> = ({ initialPrompt, onP
     }
   };
 
-  // 9. The original handleCopy now specifically handles the Playground output
+  // Copy handler for the playground
   const handleCopyPlayground = () => {
     if (!playgroundText) return;
 
     if (navigator.clipboard) {
       navigator.clipboard.writeText(playgroundText).then(() => {
-        setCopiedIndex(0); // Use 0 or a general flag, since there's only one
+        setCopiedIndex(0);
         addToast('Content copied to clipboard!', 'success');
         setTimeout(() => setCopiedIndex(null), 2000);
       }).catch(err => {
@@ -163,6 +156,7 @@ export const GeneratorView: React.FC<GeneratorViewProps> = ({ initialPrompt, onP
     }
   };
   
+  // Event handler for submitting the modal
   const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
       event.preventDefault(); 
@@ -180,7 +174,7 @@ export const GeneratorView: React.FC<GeneratorViewProps> = ({ initialPrompt, onP
     <div className="p-4 md:p-8 h-full flex flex-col">
       <div className="flex-grow flex flex-col lg:flex-row gap-8 min-h-0 lg:overflow-y-hidden">
         
-        {/* --- 1. INPUT COLUMN (No functional changes) --- */}
+        {/* --- Input Column --- */}
         <div className="lg:w-1/2 flex flex-col">
           <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-4 flex-shrink-0">Prompt Input</h2>
 
@@ -269,14 +263,13 @@ export const GeneratorView: React.FC<GeneratorViewProps> = ({ initialPrompt, onP
           </div>
         </div>
 
-        {/* --- 10. OUTPUT COLUMN (MODIFIED) --- */}
+        {/* --- Output Column --- */}
         <div className="lg:w-1/2 flex flex-col lg:overflow-y-auto">
           <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-4 flex-shrink-0">Generated Output</h2>
 
           <div className="relative flex flex-col flex-1 min-h-0 bg-white dark:bg-gray-800 rounded-lg shadow-md mb-4 lg:mb-0">
 
             {/* Scrollable content wrapper */}
-            {/* 11. Make this wrapper scrollable */}
             <div className="p-6 h-full overflow-y-auto">
               
               {/* --- Loading State --- */}
@@ -288,7 +281,7 @@ export const GeneratorView: React.FC<GeneratorViewProps> = ({ initialPrompt, onP
                   </div>
                 </div>
 
-              /* --- 12. CONDITIONAL RENDER: Playground Mode Output --- */
+              /* --- CONDITIONAL RENDER: Playground Mode Output --- */
               ) : hasPlaygroundOutput ? (
                 <>
                   <button 
@@ -307,7 +300,7 @@ export const GeneratorView: React.FC<GeneratorViewProps> = ({ initialPrompt, onP
                   </div>
                 </>
 
-              /* --- 13. CONDITIONAL RENDER: Clean Prompt Mode Output --- */
+              /* --- CONDITIONAL RENDER: Clean Prompt Mode Output --- */
               ) : hasCleanPromptOutput ? (
                 <div className="flex flex-col gap-4">
                   {cleanPrompts.map((prompt, index) => (
@@ -344,7 +337,7 @@ export const GeneratorView: React.FC<GeneratorViewProps> = ({ initialPrompt, onP
                   ))}
                 </div>
 
-              /* --- 14. CONDITIONAL RENDER: Empty State --- */
+              /* --- CONDITIONAL RENDER: Empty State --- */
               ) : (
                 <div className="flex items-center justify-center h-full">
                   <div className="text-center text-gray-500 dark:text-gray-400">

@@ -1,5 +1,4 @@
 @theme {
-  /* Light mode (default) variables */
   --color-primary-50: #eff6ff;
   --color-primary-100: #dbeafe;
   --color-primary-200: #bfdbfe;
@@ -11,16 +10,12 @@
   --color-primary-800: #1e40af;
   --color-primary-900: #1e3a8a;
   --color-primary-950: #172554;
-
-  /* Define base light/dark background/text colors IF needed, */
-  /* though Tailwind's defaults might handle this */
   --color-background-light: theme(colors.gray.100);
   --color-text-light: theme(colors.gray.900);
   --color-background-dark: theme(colors.gray.900);
   --color-text-dark: theme(colors.gray.100);
 }
 
-/* Import Tailwind *after* defining custom theme variables */
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -55,34 +50,29 @@ body {
 }
 
 @layer base {
-  /* Apply to all scrollbars */
+
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
-  /* The "track" (the background) */
+
   ::-webkit-scrollbar-track {
-    /* --- FIX: Added quotes --- */
     background-color: theme('colors.gray.200');
     border-radius: 10px;
     .dark & {
-      /* --- FIX: Added quotes --- */
       background-color: theme('colors.gray.700');
     }
   }
-  /* The "thumb" (the draggable part) */
+
   ::-webkit-scrollbar-thumb {
-    /* --- FIX: Added quotes --- */
     background-color: theme('colors.gray.400');
     border-radius: 10px;
     .dark & {
-      /* --- FIX: Added quotes --- */
       background-color: theme('colors.gray.500');
     }
   }
-  /* On hover, make the thumb more prominent */
+
   ::-webkit-scrollbar-thumb:hover {
-    /* --- FIX: Added quotes --- */
     background-color: theme('colors.primary.500');
   }
 }

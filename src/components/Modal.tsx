@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, ReactNode } from 'react'; // Added ReactNode
-import { CloseIcon } from './icons'; // Adjust path if moved to src/
+import React, { useEffect, useRef, ReactNode } from 'react';
+import { CloseIcon } from './icons';
 
 /**
  * Props for the Modal component.
@@ -12,9 +12,9 @@ interface ModalProps {
   /** The title displayed in the modal header. */
   title: string;
   /** The main content of the modal. */
-  children: ReactNode; // Use ReactNode for more flexibility
+  children: ReactNode;
   /** Optional content/buttons displayed in the modal footer. */
-  footer?: ReactNode; // Use ReactNode
+  footer?: ReactNode;
 }
 
 /**
@@ -86,7 +86,7 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, 
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
-    // Re-run effect if isOpen changes, ensure onClose is stable (use useCallback in parent if needed)
+    // Re-run effect if isOpen changes, ensure onClose is stable
   }, [isOpen, onClose]);
 
   // Render nothing if the modal is not open
@@ -94,7 +94,7 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, 
 
   // --- Render ---
   return (
-    // Overlay div (for background dimming and close on click)
+    // Overlay div
     <div
       className="fixed inset-0 z-40 flex items-center justify-center bg-black bg-opacity-50 transition-opacity animate-fade-in"
       onClick={onClose} // Close modal if overlay is clicked
@@ -124,7 +124,7 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, 
         </div>
 
         {/* Modal Body (Scrollable) */}
-        <div className="p-6 space-y-6 overflow-y-auto flex-grow"> {/* Added flex-grow */}
+        <div className="p-6 space-y-6 overflow-y-auto flex-grow">
           {children}
         </div>
 
