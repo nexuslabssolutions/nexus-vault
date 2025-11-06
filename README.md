@@ -148,11 +148,7 @@ This method uses the pre-built Docker image from Docker Hub and does **not** req
 
    Create a new file named docker-compose.yml and paste the following content into it:
 
-   
-
    ```yaml
-   version: '3.8'
-
    services:
       nexus-vault:
          # Use the pre-built image from Docker Hub
@@ -208,7 +204,7 @@ If you prefer to build the image yourself, you can clone this repository.
 **1. Clone the Repository**
 
    ```bash
-   git clone [https://github.com/nexuslabssolutions/nexus-vault.git](https://github.com/nexuslabssolutions/nexus-vault.git)
+   git clone https://github.com/nexuslabssolutions/nexus-vault.git
    cd nexus-vault
    ```
 
