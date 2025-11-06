@@ -8,22 +8,21 @@
   <br />
   <br />
 
-  <p>
-    <!-- Version Badge (Static) -->
-    <img src="https://img.shields.io/badge/version-1.0.0-blue.svg" alt="Version 1.0.0" />
+  <div>
+   <img src="https://img.shields.io/badge/version-1.0.0-blue.svg" alt="Version 1.0.0" />
 
-    <a href="https://github.com/nexuslabssolutions/nexus-vault/blob/main/LICENSE.md">
+   <a href="https://github.com/nexuslabssolutions/nexus-vault/blob/main/LICENSE.md">
       <img src="https://img.shields.io/github/license/nexuslabssolutions/nexus-vault" alt="License" />
-    </a>
+   </a>
 
-    <a href="https://hub.docker.com/r/nexuslabssolutions/nexus-vault">
+   <a href="https://hub.docker.com/r/nexuslabssolutions/nexus-vault">
       <img src="https://img.shields.io/docker/pulls/nexuslabssolutions/nexus-vault" alt="Docker Pulls" />
-    </a>
+   </a>
     
-    <a href="https://github.com/nexuslabssolutions/nexus-vault">
+   <a href="https://github.com/nexuslabssolutions/nexus-vault">
       <img src="https://img.shields.io/github/stars/nexuslabssolutions/nexus-vault?style=social" alt="GitHub Stars" />
-    </a>
-  </p>
+   </a>
+  </div>
 
 </div>
 
