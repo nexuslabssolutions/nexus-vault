@@ -26,8 +26,6 @@
 
 </div>
 
----
-
 <br />
 
 ## Tables of Contents
@@ -41,8 +39,6 @@
 - [Contributing](#contributing)
 - [Roadmap](#roadmap)
 - [License](#license)
-
----
 
 <br />
 
@@ -73,8 +69,6 @@ When you ask an AI for creative output (like "give me a good prompt for X"), it 
 
 This forces the AI to explore different creative paths, resulting in a set of 3 diverse, high-quality, and often unexpected prompt templates. It's a tool to help you discover new structures, not just get the same answer you've seen before.
 
----
-
 <br />
 
 ## Key Features
@@ -96,8 +90,6 @@ This forces the AI to explore different creative paths, resulting in a set of 3 
 * **PWA & Mobile Ready:** A responsive design that works on desktop and mobile, with PWA (Progressive Web App) support for a native-abpp-like experience.
 * **Light/Dark Mode:** Full support for light and dark themes, which can also sync with your system preference.
 * **100% Private:** All data is stored locally in your own database. Nothing is ever sent to a third party except your direct requests to the Gemini API.
-
----
 
 <br />
 
@@ -125,8 +117,6 @@ Nexus Vault is built with a modern, fast, and type-safe stack.
   <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
   <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
 </p>
-
----
 
 <br />
 
@@ -254,8 +244,6 @@ If you prefer to build the image yourself, you can clone this repository.
    docker compose up -d --build
    ```
 
----
-
 <br />
 
 ## Configuration
@@ -267,8 +255,6 @@ All configuration is handled via environment variables, passed to the container 
 | `API_KEY` | Your Google Gemini API key. | (none) | Yes |
 
 *Note on Ports and Volumes:* To change the port you access in your browser, edit the `ports:` section of the `docker-compose.yml` file. The data volume is defined in the `volumes:` section.
-
----
 
 <br />
 
@@ -296,8 +282,6 @@ This is the main page.
 * **Clean Prompt Mode** (Playground toggle OFF): This is the default mode for *creating* new prompts. Write a topic (e.g., "A step-by-step guide for {{topic}}"). The AI will use Verbalized Sampling to generate 3 diverse prompt templates. The UI will display each prompt, its probability score, and a dedicated copy button.
 * **Playground Mode** (Playground toggle ON): This is the "testing" mode. It sends your input *directly* to the AI. You can use this to have a normal conversation or, more importantly, to paste a complex prompt (like one you just generated from Clean Prompt Mode) to see its raw output.
 
----
-
 <br />
 
 ## Roadmap (Future Releases)
@@ -314,8 +298,6 @@ This is the main page.
 * [ ] **ChatGPT Integration:** Add support for OpenAI models in the Generator.
 * [ ] **Shareable Single Prompts:** Export and import single templates as JSON files.
 * [ ] **Interface Streamlining:** Refactor the UI to move the Vault toolbar into the main header for a cleaner look.
-
----
 
 <br />
 
@@ -341,8 +323,6 @@ If you would like to contribute code, please follow these steps:
 5.  **Open a Pull Request:** Push your branch to your fork and open a Pull Request (PR) against the `main` branch of the official repository.
 
 We will review your submission as soon as possible. Thank you for your contribution!
-
----
 
 <br />
 
