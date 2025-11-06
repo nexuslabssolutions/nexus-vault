@@ -179,7 +179,6 @@ This method uses the pre-built Docker image from Docker Hub and does **not** req
             # This creates a 'data' folder in your current directory
             # to permanently store your database.
             - ./data:/app/data
-         
          # These UIDs/GIDs are standard. If you have permission
          # issues, ensure the ./data folder is writable.
          user: "1000:1000" 
