@@ -83,7 +83,7 @@ This forces the AI to explore different creative paths, resulting in a set of 3 
 ### Vault Features
 * **Full CRUD Interface:** A complete "Create, Read, Update, Delete" interface to save and manage your prompt templates.
 * **Tagging & Filtering:** Organize your prompts with tags and instantly find them with a powerful search filter that supports both text and `tag:name` queries.
-* **Dynamic Placeholders:** Create templates with `{{placeholders}}` and "use" them to quickly generate populated prompts in a modal.
+* **On-the-Fly Prompt Generation:** Use templates with `{{placeholders}}` to instantly generate new, custom-tailored prompts in a modal—without ever modifying your saved original.
 
 ### Generator Features
 * **Clean Prompt Mode:** Leverages Verbalized Sampling to mitigate AI mode collapse. Instead of one response, this mode generates a *distribution* of 3 high-quality, diverse prompt templates based on your topic, each with a corresponding probability score.
@@ -104,18 +104,48 @@ This forces the AI to explore different creative paths, resulting in a set of 3 
 
 ## Demo
 
-A live demo is available at: **[nexuslabs.solutions](https://nexuslabs.solutions/proudcts/nexus-vault/)**
+A live demo is available at: **[nexuslabs.solutions/products/nexus-vault/](https://nexuslabs.solutions/products/nexus-vault/)**
 
-Here is a quick look at the Nexus Vault user interface:
+Here is a quick look at the Nexus Vault user interface, showing the Vault, Generator, and Settings pages.
 
-![Nexus Vault Screenshot](./assets/img/screenshot.gif)
+<div align="center">
+
+  <img src="public/assets/img/nexus-vault-demo.gif" alt="Nexus Vault Demo GIF" width="800" />
+
+</div>
+
+---
+
+<br />
 
 ## Tech Stack
 
-* **Frontend:** React, TypeScript, Vite, Tailwind CSS v4
-* **Backend:** FastAPI, Python 3.11, SQLAlchemy
-* **Database:** SQLite (for simple persistence)
-* **Containerization:** Docker & Docker Compose
+The Nexus Vault is built with a modern, fast, and type-safe stack.
+
+### Frontend
+<p>
+  <img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+</p>
+
+### Backend
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/SQLAlchemy-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white" alt="SQLAlchemy" />
+</p>
+
+### Platform & Database
+<p>
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
+</p>
+
+---
+
+<br />
 
 ## Installation
 
