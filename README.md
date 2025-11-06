@@ -285,6 +285,7 @@ This is the main page.
 ### Version 1.1
 
 * [ ] **User Authentication:** Full multi-user support with private, secure vaults.
+* [ ] **Delete all prompts:** Add an option to the Settings to clear the prompts table, with an extra checkbox for security/sanity check.
 * [ ] **Prompt Generation History:** A new view to see a log of all previously generated prompts.
 * [ ] **Save Model with Template:** Save the recommended model (e.g., "Gemini 2.5 Pro") with each template.
 * [ ] **Basic Template Analytics:** A toggleable setting to track a "use count" for each template.
