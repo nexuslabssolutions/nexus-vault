@@ -34,7 +34,6 @@
 
 - [Project Overview](#project-overview)
 - [Key Features](#key-features)
-- [Demo](#demo)
 - [Tech Stack](#tech-stack)
 - [Installation](#installation)
 - [Configuration](#configuration)
@@ -97,22 +96,6 @@ This forces the AI to explore different creative paths, resulting in a set of 3 
 * **PWA & Mobile Ready:** A responsive design that works on desktop and mobile, with PWA (Progressive Web App) support for a native-abpp-like experience.
 * **Light/Dark Mode:** Full support for light and dark themes, which can also sync with your system preference.
 * **100% Private:** All data is stored locally in your own database. Nothing is ever sent to a third party except your direct requests to the Gemini API.
-
----
-
-<br />
-
-## Demo
-
-A live demo is available at: **[nexuslabs.solutions/products/nexus-vault/](https://nexuslabs.solutions/products/nexus-vault/)**
-
-Here is a quick look at the Nexus Vault user interface, showing the Vault, Generator, and Settings pages.
-
-<div align="center">
-
-  <img src="public/assets/img/nexus-vault-demo.gif" alt="Nexus Vault Demo GIF" width="800" />
-
-</div>
 
 ---
 
@@ -294,6 +277,10 @@ If you prefer to build the image yourself, you can clone this repository.
    docker compose up -d --build
    ```
 
+---
+
+<br />
+
 ## Configuration
 
 All configuration is handled via environment variables, passed to the container through the `.env` file.
@@ -303,6 +290,10 @@ All configuration is handled via environment variables, passed to the container 
 | `API_KEY` | Your Google Gemini API key. | (none) | Yes |
 
 *Note on Ports and Volumes:* To change the port you access in your browser, edit the `ports:` section of the `docker-compose.yml` file. The data volume is defined in the `volumes:` section.
+
+---
+
+<br />
 
 ## Getting Started
 
@@ -328,9 +319,11 @@ This is the main page.
 * **Clean Prompt Mode** (Playground toggle OFF): This is the default mode for *creating* new prompts. Write a topic (e.g., "A step-by-step guide for {{topic}}"). The AI will use Verbalized Sampling to generate 3 diverse prompt templates. The UI will display each prompt, its probability score, and a dedicated copy button.
 * **Playground Mode** (Playground toggle ON): This is the "testing" mode. It sends your input *directly* to the AI. You can use this to have a normal conversation or, more importantly, to paste a complex prompt (like one you just generated from Clean Prompt Mode) to see its raw output.
 
-## Roadmap (Future Releases)
+---
 
-We have a lot planned for Nexus Vault.
+<br />
+
+## Roadmap (Future Releases)
 
 ### Version 1.1
 
@@ -345,9 +338,36 @@ We have a lot planned for Nexus Vault.
 * [ ] **Shareable Single Prompts:** Export and import single templates as JSON files.
 * [ ] **Interface Streamlining:** Refactor the UI to move the Vault toolbar into the main header for a cleaner look.
 
+---
+
+<br />
+
 ## Contributing
 
-(Details on how to contribute, code of conduct, etc. can be added later)
+Contributions are welcome and appreciated!
+
+### Reporting Bugs or Requesting Features
+
+The best way to contribute is to open an issue on GitHub.
+
+* **Found a bug?** [Open a new issue](https://github.com/nexuslabssolutions/nexus-vault/issues) and provide as much detail as possible, including steps to reproduce it.
+* **Have a feature idea?** [Open a new issue](https://github.com/nexuslabssolutions/nexus-vault/issues) to describe your idea and why it would be valuable.
+
+### Contributing Code
+
+If you would like to contribute code, please follow these steps:
+
+1.  **Fork the Repository:** Create your own fork of the `nexuslabssolutions/nexus-vault` repository.
+2.  **Create a Feature Branch:** Make a new branch for your changes (e.g., `git checkout -b feature/my-new-feature`).
+3.  **Make Your Changes:** Write your code. Please ensure your code is formatted and linted (if a style guide is provided).
+4.  **Commit Your Changes:** Write clear, concise commit messages.
+5.  **Open a Pull Request:** Push your branch to your fork and open a Pull Request (PR) against the `main` branch of the official repository.
+
+We will review your submission as soon as possible. Thank you for your contribution!
+
+---
+
+<br />
 
 ## License
 
