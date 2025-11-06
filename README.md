@@ -120,7 +120,7 @@ Here is a quick look at the Nexus Vault user interface, showing the Vault, Gener
 
 ## Tech Stack
 
-The Nexus Vault is built with a modern, fast, and type-safe stack.
+Nexus Vault is built with a modern, fast, and type-safe stack.
 
 ### Frontend
 <p>
@@ -149,49 +149,59 @@ The Nexus Vault is built with a modern, fast, and type-safe stack.
 
 ## Installation
 
-The recommended way to install Nexus Vault is using Docker Compose.
+There are two main ways to install Nexus Vault. The recommended method uses the pre-built Docker image and is the fastest way to get started.
 
 ### Prerequisites
 
 * Docker and Docker Compose
-* Git (for cloning the repo)
 * A **Google Gemini API Key**. You can get one from [Google AI Studio](https://aistudio.google.com/app/apikey).
 
-### Installation via Docker Compose
+---
 
-1. **Clone the repository:**
+### Method 1: Docker Compose (Recommended)
 
-   Bash
+This method uses the pre-built Docker image from Docker Hub and does **not** require you to clone this repository.
 
-   ```
-   git clone https://github.com/your-nexus-labs-repo/nexus-vault.git
+**1. Create a Folder**
+
+   Create a new folder on your server to hold your `docker-compose.yml` and data.
+   ```bash
+   mkdir nexus-vault
    cd nexus-vault
-   
    ```
-2. Create the Data Directory:
+**2. Create the `docker-compose.yml` File**
 
-   You must create a directory for the persistent database and set its permissions to match the user inside the container (UID/GID 1000).
+   Create a new file named docker-compose.yml and paste the following content into it:
 
-   Bash
-
-   ```
-   mkdir ./data
-   sudo chown -R 1000:1000 ./data
-   
-   ```
-3. Create an Environment File:
-
-   Copy the example .env.example file to .env.
-
-   Bash
+   Yaml
 
    ```
-   cp .env.example .env
-   
-   ```
-4. Edit the Environment File:
+   version: '3.8'
 
-   Open the .env file and paste your Google Gemini API key:
+   services:
+   nexus-vault:
+      # Use the pre-built image from Docker Hub
+      image: nexuslabssolutions/nexus-vault:1.0.0
+      container_name: nexus-vault
+      restart: unless-stopped
+      ports:
+         # Access in your browser at http://localhost:8181
+         # Feel free to change the "8181" to any port you prefer.
+         - "8181:8000"
+      env_file:
+         - .env
+      volumes:
+         # This creates a 'data' folder in your current directory
+         # to permanently store your database.
+         - ./data:/app/data
+      
+      # These UIDs/GIDs are standard. If you have permission
+      # issues, ensure the ./data folder is writable.
+      user: "1000:1000" 
+   ```
+**3. Create the `.env` File**
+
+   Create a new file named .env in the same folder. This is where you will put your secret API key. Add the following line:
 
    Code snippet
 
@@ -199,30 +209,94 @@ The recommended way to install Nexus Vault is using Docker Compose.
    API_KEY=your_gemini_api_key_goes_here
    
    ```
-5. **Build and Run the Container:**
+**4. Edit the Environment File**
+
+   Create the data directory that your compose file needs to store the database.
 
    Bash
 
    ```
-   docker compose up -d --build
+   mkdir ./data
+   
+   ```
+**5. Run the Container:**
+
+   Run the following command to pull the image and start the application.
+
+   Bash
+
+   ```
+   docker compose up -d
    
    ```
 6. Done!
 
    You can now access your private Nexus Vault instance at <http://localhost:8181>.
 
+**Done!** You can now access your private Nexus Vault instance at http://localhost:8181.
+
+### Method 2: Build from Source (Advanced)
+
+If you prefer to build the image yourself, you can clone this repository.
+
+**1. Clone the Repository**
+
+   Bash
+
+   ```
+   git clone [https://github.com/Nexus-Labs/nexus-vault.git](https://github.com/Nexus-Labs/nexus-vault.git)
+   cd nexus-vault
+   ```
+
+**2. Create the Data Directory**
+
+   You must create a directory for the persistent database. The Dockerfile is configured to use 1000:1000 for its user and group.
+
+   Bash
+
+   ```
+   mkdir ./data
+   sudo chown -R 1000:1000 ./data
+   ```
+
+**3. Create an Environment File**
+
+   Copy the example .env.example file to .env.
+
+   Bash
+
+   ```
+   cp .env.example .env
+   ```
+**4. Edit the Environment File**
+
+   Open the .env file and paste your Google Gemini API key:
+
+   Code Snippet
+
+   ```
+   API_KEY=your_gemini_api_key_goes_here
+   ```
+
+**5. Build and Run the Container**
+
+   This command will build the frontend, build the backend, and start the container.
+
+   Bash
+
+   ```
+   docker compose up -d --build
+   ```
+
 ## Configuration
 
-All configuration is handled via the `.env` file:
+All configuration is handled via environment variables, passed to the container through the `.env` file.
 
-| **Variable** | **Description** | **Default** |
-| --- | --- | --- |
-| `API_KEY` | **Required.** Your Google Gemini API key. | (none) |
-| `PORT` | The port the app will run on *inside* the container. | `8000` |
-| `UID` | The user ID for the app process (must match `data` dir). | `1000` |
-| `GID` | The group ID for the app process (must match `data` dir). | `1000` |
+| **Variable** | **Description** | **Default** | **Required**
+| --- | --- | --- | --- |
+| `API_KEY` | Your Google Gemini API key. | (none) | Yes |
 
-*Note: To change the port you access in your browser, edit the `ports:` section of the `docker-compose.yml` file (e.g., change `"8181:8000"` to `"8080:8000"`).*
+*Note on Ports and Volumes:* To change the port you access in your browser, edit the `ports:` section of the `docker-compose.yml` file. The data volume is defined in the `volumes:` section.
 
 ## Getting Started
 
