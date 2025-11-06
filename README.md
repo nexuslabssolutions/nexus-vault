@@ -1,10 +1,8 @@
 <h1 style="text-align: center;">Nexus Vault</h1>
----
 
 *A self-hosted, private, and powerful vault for managing and generating your AI prompts.*
 
 ## Tables of Contents
----
 
 - [Project Overview](#project-overview)
 - [Key Features](#key-features)
@@ -18,14 +16,12 @@
 - [License](#license)
 
 ## Project Overview
----
 
 Nexus Vault is a full-stack application designed to be the central hub for your prompt engineering. It combines a secure **Prompt Vault** for storing, tagging, and reusing your best prompts with a flexible **Prompt Generator** (powered by Google's Gemini) to help you craft new ones.
 
 It is designed for prompt engineers, developers, and writers who need to organize a high volume of prompts, yet remains simple enough for anyone to get started quickly.
 
 ## Key Features
----
 
 * **Prompt Vault:** A full CRUD (Create, Read, Update, Delete) interface to save and manage your prompt templates.
 * **Tagging & Filtering:** Organize your prompts with tags and instantly find them with a powerful search filter that supports both text and `tag:name` queries.
@@ -41,7 +37,7 @@ It is designed for prompt engineers, developers, and writers who need to organiz
 * **Light/Dark Mode:** Full support for light and dark themes, which can also sync with your system preference.
 
 ## Demo
----
+
 A live demo is available at: **[nexuslabs.solutions](https://nexuslabs.solutions/proudcts/nexus-vault/)**
 
 Here is a quick look at the Nexus Vault user interface:
@@ -49,17 +45,13 @@ Here is a quick look at the Nexus Vault user interface:
 ![Nexus Vault Screenshot](./assets/img/screenshot.gif)
 
 ## Tech Stack
----
 
 * **Frontend:** React, TypeScript, Vite, Tailwind CSS v4
 * **Backend:** FastAPI, Python 3.11, SQLAlchemy
 * **Database:** SQLite (for simple persistence)
 * **Containerization:** Docker & Docker Compose
 
----
-
 ## Installation
----
 
 The recommended way to install Nexus Vault is using Docker Compose.
 
@@ -123,10 +115,7 @@ The recommended way to install Nexus Vault is using Docker Compose.
 
    You can now access your private Nexus Vault instance at <http://localhost:8181>.
 
----
-
 ## Configuration
----
 
 All configuration is handled via the `.env` file:
 
@@ -139,10 +128,7 @@ All configuration is handled via the `.env` file:
 
 *Note: To change the port you access in your browser, edit the `ports:` section of the `docker-compose.yml` file (e.g., change `"8181:8000"` to `"8080:8000"`).*
 
-
-
 ## Getting Started
----
 
 ### The Vault
 
@@ -167,7 +153,6 @@ This is the main page.
 * **Playground Mode** (Playground toggle ON): This is the "testing" mode. It sends your input *directly* to the AI. You can use this to have a normal conversation or, more importantly, to paste a complex prompt (like one you just generated from Clean Prompt Mode) to see its raw output.
 
 ## Roadmap (Future Releases)
----
 
 We have a lot planned for Nexus Vault.
 
@@ -185,11 +170,9 @@ We have a lot planned for Nexus Vault.
 * [ ] **Interface Streamlining:** Refactor the UI to move the Vault toolbar into the main header for a cleaner look.
 
 ## Contributing
----
 
 (Details on how to contribute, code of conduct, etc. can be added later)
 
 ## License
----
 
 This project is licensed under the MIT License - see the LICENSE.md file for details.
