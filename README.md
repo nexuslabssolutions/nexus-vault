@@ -54,7 +54,21 @@ A secure and private database for all your prompt templates.
 ### The Prompt Generator
 An AI-powered workbench (using Google's Gemini) for crafting new, high-quality prompts.
 - **Playground Mode:** A raw, conversational interface for testing ideas and seeing direct AI output.
-- **Clean Prompt Mode:** A powerful tool that uses Verbalized Sampling to generate a *diverse set* of 3 new prompt templates based on your topic, helping you avoid AI mode collapse and discover new structures.
+- **Clean Prompt Mode:** A powerful tool that uses Verbalized Sampling to generate a *diverse set* of 3 new prompt templates based on your topic.
+
+---
+
+### Why "Clean Prompt Mode"? Solving AI Mode Collapse
+
+Why build a special mode just for generating prompts?
+
+**The Problem: AI Mode Collapse**
+When you ask an AI for creative output (like "give me a good prompt for X"), it often gets stuck in a rut. This is called "mode collapse." You'll get the same, bland, generic answer every time, and your own creativity gets stuck in that same loop.
+
+**The Solution: Verbalized Sampling**
+"Clean Prompt Mode" uses a technique called **Verbalized Sampling** to solve this. Instead of asking the AI for *one* final answer, we ask it to "think out loud" and generate a *distribution* of different possibilities, each with its own "chain of thought" or probability.
+
+This forces the AI to explore different creative paths, resulting in a set of 3 diverse, high-quality, and often unexpected prompt templates. It's a tool to help you discover new structures, not just get the same answer you've seen before.
 
 ---
 
