@@ -158,9 +158,9 @@ This method uses the pre-built Docker image from Docker Hub and does **not** req
 
    Create a new file named docker-compose.yml and paste the following content into it:
 
-   Yaml
+   
 
-   ```
+   ```yaml
    version: '3.8'
 
    services:
@@ -187,8 +187,6 @@ This method uses the pre-built Docker image from Docker Hub and does **not** req
 
    Create a new file named .env in the same folder. This is where you will put your secret API key. Add the following line:
 
-   Code snippet
-
    ```
    API_KEY=your_gemini_api_key_goes_here
    ```
@@ -196,18 +194,14 @@ This method uses the pre-built Docker image from Docker Hub and does **not** req
 
    Create the data directory that your compose file needs to store the database.
 
-   Bash
-
-   ```
+   ```bash
    mkdir ./data
    ```
 **5. Run the Container:**
 
    Run the following command to pull the image and start the application.
 
-   Bash
-
-   ```
+   ```bash
    docker compose up -d
    ```
 6. Done!
@@ -226,9 +220,7 @@ If you prefer to build the image yourself, you can clone this repository.
 
 **1. Clone the Repository**
 
-   Bash
-
-   ```
+   ```bash
    git clone [https://github.com/Nexus-Labs/nexus-vault.git](https://github.com/Nexus-Labs/nexus-vault.git)
    cd nexus-vault
    ```
@@ -237,9 +229,7 @@ If you prefer to build the image yourself, you can clone this repository.
 
    You must create a directory for the persistent database. The Dockerfile is configured to use 1000:1000 for its user and group.
 
-   Bash
-
-   ```
+   ```bash
    mkdir ./data
    sudo chown -R 1000:1000 ./data
    ```
@@ -248,16 +238,12 @@ If you prefer to build the image yourself, you can clone this repository.
 
    Copy the example .env.example file to .env.
 
-   Bash
-
-   ```
+   ```bash
    cp .env.example .env
    ```
 **4. Edit the Environment File**
 
    Open the .env file and paste your Google Gemini API key:
-
-   Code Snippet
 
    ```
    API_KEY=your_gemini_api_key_goes_here
@@ -267,9 +253,7 @@ If you prefer to build the image yourself, you can clone this repository.
 
    This command will build the frontend, build the backend, and start the container.
 
-   Bash
-
-   ```
+   ```bash
    docker compose up -d --build
    ```
 
