@@ -208,7 +208,7 @@ If you prefer to build the image yourself, you can clone this repository.
 **1. Clone the Repository**
 
    ```bash
-   git clone [https://github.com/Nexus-Labs/nexus-vault.git](https://github.com/Nexus-Labs/nexus-vault.git)
+   git clone [https://github.com/nexuslabssolutions/nexus-vault.git](https://github.com/nexuslabssolutions/nexus-vault.git)
    cd nexus-vault
    ```
 
