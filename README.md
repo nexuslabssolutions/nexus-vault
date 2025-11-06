@@ -204,9 +204,6 @@ This method uses the pre-built Docker image from Docker Hub and does **not** req
    ```bash
    docker compose up -d
    ```
-6. Done!
-
-   You can now access your private Nexus Vault instance at <http://localhost:8181>.
 
 **Done!** You can now access your private Nexus Vault instance at http://localhost:8181.
 
