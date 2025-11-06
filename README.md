@@ -45,20 +45,18 @@
 
 Nexus Vault is a full-stack application designed to be the central hub for your prompt engineering, built for maximum privacy and control. It combines two powerful tools into one seamless interface:
 
-<br />
-
 ### The Prompt Vault
 A secure and private database for all your prompt templates.
 - **Store & Organize:** Full CRUD (Create, Read, Update, Delete) for your prompts.
 - **Tag & Find:** Use a flexible tagging system and powerful search to find any prompt instantly.
 - **Reuse:** Quickly populate `{{placeholders}}` in your templates to generate new, context-specific prompts.
 
-<br />
-
 ### The Prompt Generator
 An AI-powered workbench (using Google's Gemini) for crafting new, high-quality prompts.
 - **Playground Mode:** A raw, conversational interface for testing ideas and seeing direct AI output.
 - **Clean Prompt Mode:** A powerful tool that uses Verbalized Sampling to generate a *diverse set* of 3 new prompt templates based on your topic, helping you avoid AI mode collapse and discover new structures.
+
+---
 
 ## Key Features
 
