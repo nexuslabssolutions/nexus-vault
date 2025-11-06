@@ -48,7 +48,7 @@ export const PromptCard: React.FC<PromptCardProps> = ({ template, onUse, onEdit,
       {/* Card Body */}
       <div className="p-6 flex-grow flex flex-col">
         {/* Title */}
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2 truncate">{template.title}</h3>
+        <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-2 truncate">{template.title}</h2>
         
         {/* Description */}
         <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-grow min-h-[5rem] line-clamp-3">
@@ -70,7 +70,7 @@ export const PromptCard: React.FC<PromptCardProps> = ({ template, onUse, onEdit,
         )}
 
         {/* Creation Date */}
-        <div className="flex items-center text-xs text-gray-400 dark:text-gray-500 whitespace-nowrap mt-auto">
+        <div className="flex items-center text-xs text-gray-600 dark:text-gray-400 whitespace-nowrap mt-auto">
           <CalendarIcon className="w-4 h-4 mr-1.5 flex-shrink-0" />
           <span>Created: {getFormattedDate(template.created_at)}</span>
         </div>

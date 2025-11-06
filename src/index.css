@@ -10,46 +10,35 @@
   --color-primary-800: #1e40af;
   --color-primary-900: #1e3a8a;
   --color-primary-950: #172554;
-  --color-background-light: theme(colors.gray.100);
-  --color-text-light: theme(colors.gray.900);
-  --color-background-dark: theme(colors.gray.900);
-  --color-text-dark: theme(colors.gray.100);
+
+  --color-background-light: theme('colors.gray.100');
+  --color-text-light: theme('colors.gray.900');
+  --color-background-dark: theme('colors.gray.900');
+  --color-text-dark: theme('colors.gray.100');
 }
 
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@layer utilities {
-  @keyframes fadeIn {
-    0% { opacity: '0' };
-    100% { opacity: '1' };
+@layer base {
+  body {
+    background-color: var(--color-background-light);
+    color: var(--color-text-light);
   }
 
-  .animate-fade-in {
-    animation: fadeIn 0.2s ease-out;
-  }
-}
-
-body {
-   background-color: var(--color-background-light);
-   color: var(--color-text-light);
-}
-
-.dark body {
+  .dark body {
     background-color: var(--color-background-dark);
     color: var(--color-text-dark);
-}
+  }
 
-.prose {
+  .prose {
     color: inherit;
-}
+  }
 
-.prose h1, .prose h2, .prose h3, .prose h4, .prose strong {
+  .prose h1, .prose h2, .prose h3, .prose h4, .prose strong {
     color: inherit;
-}
-
-@layer base {
+  }
 
   ::-webkit-scrollbar {
     width: 8px;
@@ -59,20 +48,33 @@ body {
   ::-webkit-scrollbar-track {
     background-color: theme('colors.gray.200');
     border-radius: 10px;
-    .dark & {
-      background-color: theme('colors.gray.700');
-    }
+  }
+
+  .dark ::-webkit-scrollbar-track {
+    background-color: theme('colors.gray.700');
   }
 
   ::-webkit-scrollbar-thumb {
     background-color: theme('colors.gray.400');
     border-radius: 10px;
-    .dark & {
-      background-color: theme('colors.gray.500');
-    }
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background-color: theme('colors.gray.500');
   }
 
   ::-webkit-scrollbar-thumb:hover {
     background-color: theme('colors.primary.500');
+  }
+}
+
+@layer utilities {
+  @keyframes fadeIn {
+    0% { opacity: '0' };
+    100% { opacity: '1' };
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.2s ease-out;
   }
 }
