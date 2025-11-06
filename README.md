@@ -164,25 +164,25 @@ This method uses the pre-built Docker image from Docker Hub and does **not** req
    version: '3.8'
 
    services:
-   nexus-vault:
-      # Use the pre-built image from Docker Hub
-      image: nexuslabssolutions/nexus-vault:1.0.0
-      container_name: nexus-vault
-      restart: unless-stopped
-      ports:
-         # Access in your browser at http://localhost:8181
-         # Feel free to change the "8181" to any port you prefer.
-         - "8181:8000"
-      env_file:
-         - .env
-      volumes:
-         # This creates a 'data' folder in your current directory
-         # to permanently store your database.
-         - ./data:/app/data
-      
-      # These UIDs/GIDs are standard. If you have permission
-      # issues, ensure the ./data folder is writable.
-      user: "1000:1000" 
+      nexus-vault:
+         # Use the pre-built image from Docker Hub
+         image: nexuslabssolutions/nexus-vault:1.0.0
+         container_name: nexus-vault
+         restart: unless-stopped
+         ports:
+            # Access in your browser at http://localhost:8181
+            # Feel free to change the "8181" to any port you prefer.
+            - "8181:8000"
+         env_file:
+            - .env
+         volumes:
+            # This creates a 'data' folder in your current directory
+            # to permanently store your database.
+            - ./data:/app/data
+         
+         # These UIDs/GIDs are standard. If you have permission
+         # issues, ensure the ./data folder is writable.
+         user: "1000:1000" 
    ```
 **3. Create the `.env` File**
 
@@ -192,7 +192,6 @@ This method uses the pre-built Docker image from Docker Hub and does **not** req
 
    ```
    API_KEY=your_gemini_api_key_goes_here
-   
    ```
 **4. Edit the Environment File**
 
@@ -202,7 +201,6 @@ This method uses the pre-built Docker image from Docker Hub and does **not** req
 
    ```
    mkdir ./data
-   
    ```
 **5. Run the Container:**
 
@@ -212,7 +210,6 @@ This method uses the pre-built Docker image from Docker Hub and does **not** req
 
    ```
    docker compose up -d
-   
    ```
 6. Done!
 
