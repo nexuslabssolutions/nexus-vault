@@ -28,6 +28,8 @@
 
 ---
 
+<br />
+
 ## Tables of Contents
 
 - [Project Overview](#project-overview)
@@ -40,6 +42,10 @@
 - [Contributing](#contributing)
 - [Roadmap](#roadmap)
 - [License](#license)
+
+---
+
+<br />
 
 ## Project Overview
 
@@ -70,6 +76,8 @@ This forces the AI to explore different creative paths, resulting in a set of 3 
 
 ---
 
+<br />
+
 ## Key Features
 
 ### Vault Features
@@ -91,6 +99,8 @@ This forces the AI to explore different creative paths, resulting in a set of 3 
 * **100% Private:** All data is stored locally in your own database. Nothing is ever sent to a third party except your direct requests to the Gemini API.
 
 ---
+
+<br />
 
 ## Demo
 
