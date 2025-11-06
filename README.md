@@ -1,6 +1,33 @@
-<h1 style="text-align: center;">Nexus Vault</h1>
+<div align="center">
+  <img src="public/assets/img/svg/logo.svg" alt="Nexus Vault Logo" width="150" />
 
-*A self-hosted, private, and powerful vault for managing and generating your AI prompts.*
+  <h1>Nexus Vault</h1>
+
+  <strong>A self-hosted, private, and powerful vault for managing and generating your AI prompts.</strong>
+
+  <br />
+  <br />
+
+  <p>
+    <!-- Version Badge (Static) -->
+    <img src="https://img.shields.io/badge/version-1.0.0-blue.svg" alt="Version 1.0.0" />
+
+    <a href="https://github.com/nexuslabssolutions/nexus-vault/blob/main/LICENSE.md">
+      <img src="https://img.shields.io/github/license/nexuslabssolutions/nexus-vault" alt="License" />
+    </a>
+
+    <a href="https://hub.docker.com/r/nexuslabssolutions/nexus-vault">
+      <img src="https://img.shields.io/docker/pulls/nexuslabssolutions/nexus-vault" alt="Docker Pulls" />
+    </a>
+    
+    <a href="https://github.com/nexuslabssolutions/nexus-vault">
+      <img src="https://img.shields.io/github/stars/nexuslabssolutions/nexus-vault?style=social" alt="GitHub Stars" />
+    </a>
+  </p>
+
+</div>
+
+---
 
 ## Tables of Contents
 
