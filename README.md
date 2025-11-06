@@ -158,6 +158,8 @@ There are two main ways to install Nexus Vault. The recommended method uses the 
 
 ---
 
+<br />
+
 ### Method 1: Docker Compose (Recommended)
 
 This method uses the pre-built Docker image from Docker Hub and does **not** require you to clone this repository.
@@ -234,6 +236,10 @@ This method uses the pre-built Docker image from Docker Hub and does **not** req
    You can now access your private Nexus Vault instance at <http://localhost:8181>.
 
 **Done!** You can now access your private Nexus Vault instance at http://localhost:8181.
+
+---
+
+<br />
 
 ### Method 2: Build from Source (Advanced)
 
