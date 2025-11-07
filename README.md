@@ -87,7 +87,7 @@ This forces the AI to explore different creative paths, resulting in a set of 3 
 * **Keyboard Shortcuts:**
     * `Ctrl+Alt+N` (or `Cmd+Alt+N`) to open the "New Template" modal from anywhere.
     * `Ctrl+Enter` (or `Cmd+Enter`) to submit prompts in the Generator and save in the modal.
-* **PWA & Mobile Ready:** A responsive design that works on desktop and mobile, with PWA (Progressive Web App) support for a native-abpp-like experience.
+* **PWA & Mobile Ready:** A responsive design that works on desktop and mobile, with PWA (Progressive Web App) support for a native-app-like experience.
 * **Light/Dark Mode:** Full support for light and dark themes, which can also sync with your system preference.
 * **100% Private:** All data is stored locally in your own database. Nothing is ever sent to a third party except your direct requests to the Gemini API.
 
